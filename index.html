@@ -4,22 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DASOM — A little more glow.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#3a2433;--plum:#6b3a58;--blush:#f1d9e0;--cream:#fbf6f2;--line:#e7d6da;--mono:'Space Mono',ui-monospace,monospace}
+:root{--ink:#3a2433;--plum:#6b3a58;--blush:#f1d9e0;--cream:#fbf6f2;--line:#e7d6da;--mono:'Times New Roman',Times,serif}
 *{box-sizing:border-box;margin:0}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--cream);overflow-x:hidden}
+body{font-family:'Times New Roman',Times,serif;font-size:17px;color:var(--ink);background:var(--cream);overflow-x:hidden}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-header{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 22px}
-.logo{font-weight:700;letter-spacing:.18em;font-size:14px;color:#fff}
-.pill{background:rgba(255,255,255,.88);border-radius:99px;padding:8px 14px;font-size:12px;font-weight:600}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px 28px;transition:.3s}
+header.s{background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);padding:10px 28px}
+nav#nv a{color:#fff;margin:0 15px;font-size:17px;letter-spacing:.03em;text-decoration:none;position:relative}
+nav#nv a::after{content:'';position:absolute;left:0;bottom:-4px;height:1px;width:0;background:currentColor;transition:.3s}nav#nv a:hover::after{width:100%}
+header.s .logo,header.s nav#nv a,header.s .bg{color:var(--ink)}
+.hr{display:flex;align-items:center}.bg{display:none;font-size:24px;color:#fff;margin-left:10px}
+.logo{text-decoration:none}
+.logo{font-weight:700;letter-spacing:.2em;font-size:22px;color:#fff}
+.pill{background:rgba(255,255,255,.88);border-radius:99px;padding:8px 16px;font-size:15px;font-weight:700}
 .pill b{background:var(--ink);color:#fff;border-radius:99px;padding:2px 7px;margin-left:6px}
 .scene{position:relative;height:min(78vh,620px);min-height:460px;background:linear-gradient(#e3cdb9,#c6a58a);overflow:hidden}
 .arch{position:absolute;bottom:150px;border-radius:999px 999px 0 0;background:linear-gradient(#fff4da,#ecd3ad);box-shadow:inset 0 0 40px rgba(180,130,70,.35),0 0 0 10px #e9d8c6}
 .arch.a1{left:6%;width:20%;height:46%}.arch.a2{left:32%;width:36%;height:62%}.arch.a3{right:6%;width:20%;height:46%}
 .arch i{position:absolute;left:0;right:0;height:3px;background:rgba(150,110,70,.35)}
-h1{position:absolute;top:17%;left:0;right:0;text-align:center;z-index:3;color:#fff;font-size:clamp(40px,8vw,84px);letter-spacing:-.04em;font-weight:600;text-shadow:0 4px 30px rgba(90,50,30,.35)}
+h1{position:absolute;top:17%;left:0;right:0;text-align:center;z-index:3;color:#fff;font-size:clamp(40px,8vw,84px);letter-spacing:-.02em;font-weight:700;text-shadow:0 4px 30px rgba(90,50,30,.35)}
 .sub{position:absolute;top:calc(17% + clamp(52px,9vw,100px));width:100%;text-align:center;color:#fff;font-size:13px;z-index:3;opacity:.9}
 .counter{position:absolute;left:0;right:0;bottom:0;height:190px;background:repeating-linear-gradient(100deg,#d9bfa4 0 14px,#cfb293 14px 30px,#dcc5ab 30px 52px)}
 .belt{position:absolute;left:0;right:0;bottom:92px;height:200px;overflow:hidden;z-index:4}
@@ -32,13 +37,13 @@ h1{position:absolute;top:17%;left:0;right:0;text-align:center;z-index:3;color:#f
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 h1,.sub{animation:rise 1s both}.sub{animation-delay:.25s}
 .pm .l svg{animation:fl 4s ease-in-out infinite}
-.tag{margin-top:-6px;background:#fff;border-radius:3px;padding:7px 4px;font-size:10px;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.18)}
-.tag small{display:block;font:9px var(--mono);color:#888;margin-top:2px}
+.tag{margin-top:-6px;background:#fff;border-radius:3px;padding:7px 4px;font-size:13px;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.tag small{display:block;font:11px var(--mono);color:#888;margin-top:2px}
 .ctrl{position:absolute;right:20px;bottom:24px;z-index:6;display:flex;gap:2px;background:rgba(255,255,255,.9);border-radius:99px;padding:4px}
 .ctrl button{width:34px;height:30px;border-radius:99px;font-size:15px}.ctrl button:hover{background:var(--blush)}
-.now{position:absolute;left:20px;bottom:24px;z-index:6;background:rgba(255,255,255,.9);border-radius:99px;padding:7px 13px;font:10px var(--mono);letter-spacing:.08em}
+.now{position:absolute;left:20px;bottom:24px;z-index:6;background:rgba(255,255,255,.9);border-radius:99px;padding:7px 13px;font:12px var(--mono);letter-spacing:.08em}
 .ritual{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;align-items:end;max-width:1100px;margin:0 auto;padding:30px 22px 50px}
-.eyebrow{font:10px var(--mono);letter-spacing:.14em;color:#8a7380;margin-bottom:8px}
+.eyebrow{font:12px var(--mono);letter-spacing:.14em;color:#8a7380;margin-bottom:8px}
 .ritual h2{font-size:clamp(26px,4vw,40px);letter-spacing:-.03em}
 .basket{text-align:center;transition:.2s}.basket.over{transform:scale(1.06)}
 .bk{position:relative;height:130px;width:200px;margin:0 auto}
@@ -47,10 +52,10 @@ h1,.sub{animation:rise 1s both}.sub{animation-delay:.25s}
 .bk .in svg{width:44px;height:60px;margin:0 -6px}
 .drop{font-size:11px;margin-top:10px;color:#6b5560}
 .till{background:#2a1a24;color:#fff;border-radius:14px;padding:16px;box-shadow:0 10px 30px rgba(60,20,40,.25)}
-.till .scr{font:10px var(--mono);letter-spacing:.1em;color:#c9a7b9}
-.till .tot{font:600 30px var(--mono);margin:6px 0 12px}
+.till .scr{font:12px var(--mono);letter-spacing:.1em;color:#c9a7b9}
+.till .tot{font:700 34px var(--mono);margin:6px 0 12px}
 .till button{width:100%;padding:10px;border-radius:10px;background:#f1d9e0;color:var(--ink);font-weight:600;font-size:13px}.till button:disabled{opacity:.35;cursor:not-allowed}
-.lines{margin-top:10px;font:10px var(--mono);color:#c9a7b9;max-height:60px;overflow:auto}
+.lines{margin-top:10px;font:12px var(--mono);color:#c9a7b9;max-height:60px;overflow:auto}
 footer{text-align:center;padding:26px;font-size:11px;color:#8a7380;font-family:var(--mono)}
 .ov{position:fixed;inset:0;background:rgba(40,20,30,.45);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;overflow:auto}
 .ov.on{display:flex}
@@ -60,19 +65,19 @@ footer{text-align:center;padding:26px;font-size:11px;color:#8a7380;font-family:v
 .pm .r{background:#fff;border-radius:18px;padding:22px}
 .pm h3{font-size:34px;letter-spacing:-.03em;margin:6px 0}
 .x{position:absolute;right:20px;top:18px;width:30px;height:30px;border-radius:50%;background:#fff;z-index:2}
-.bun{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:8px;font-size:12px;font-weight:600}
-.bun small{display:block;font-weight:400;color:#8a7380;font-size:10px}
+.bun{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-top:8px;font-size:15px;font-weight:700}
+.bun small{display:block;font-weight:400;color:#8a7380;font-size:12px}
 .bun.sel{background:var(--blush);border-color:#c98aa4}.bun s{color:#aaa;font-weight:400;margin-right:6px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
 .acts button{padding:12px;border-radius:10px;font-weight:600;font-size:13px}
 .p1{background:var(--plum);color:#fff}.p2{background:var(--blush)}
 .rv{grid-column:1/-1;padding:6px 8px}.rv h4{font-size:22px;margin:4px 0 10px;letter-spacing:-.02em}
-.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rvs div{background:#fff;border-radius:12px;padding:12px;font-size:12px;line-height:1.5}
+.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.rvs div{background:#fff;border-radius:12px;padding:12px;font-size:15px;line-height:1.5}
 .rvs span{display:block;color:#8a7380;font-size:10px;margin-top:6px}
 .rc{background:#fbf6f2;border-radius:18px;padding:16px;width:340px;max-width:100%;position:relative}
 .rc .bar{height:16px;border-radius:8px;background:linear-gradient(#d9d2d2,#b8b0b2);margin-bottom:-4px}
-.paper{background:#fff;padding:18px 18px 20px;text-align:center;font:11px var(--mono);border-bottom:6px dotted #ddd}
-.paper h4{font:700 22px Inter;letter-spacing:.1em}.paper .ti{font:700 17px Inter;margin:6px 0}
+.paper{background:#fff;padding:18px 18px 20px;text-align:center;font:13px var(--mono);border-bottom:6px dotted #ddd}
+.paper h4{font:700 24px 'Times New Roman',Times,serif;letter-spacing:.1em}.paper .ti{font:700 19px 'Times New Roman',Times,serif;margin:6px 0}
 .row{display:flex;justify-content:space-between;text-align:left;padding:5px 0;text-transform:uppercase}
 .dash{border-top:1px dashed #bbb;margin:8px 0}
 .icons{display:flex;justify-content:center}.icons svg{width:40px;height:56px}
@@ -93,7 +98,30 @@ footer{text-align:center;padding:26px;font-size:11px;color:#8a7380;font-family:v
 .slot{overflow:hidden;border-radius:0 0 6px 6px}.paper{animation:print 1.8s cubic-bezier(.3,.7,.3,1) both}@keyframes print{from{transform:translateY(-100%)}}
 .till button:not(:disabled){animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(241,217,224,.25)}}
 .ritual>div{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.ritual.in>div{opacity:1;transform:none}.ritual.in>div:nth-child(2){transition-delay:.15s}.ritual.in>div:nth-child(3){transition-delay:.3s}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ritual>div{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sec{opacity:1;transform:none}.ritual>div{opacity:1;transform:none}}
+.cta{position:absolute;top:calc(17% + clamp(52px,9vw,100px) + 36px);width:100%;text-align:center;z-index:5}
+.cta a{display:inline-block;margin:0 6px;padding:11px 26px;border-radius:99px;font-size:17px;text-decoration:none;font-weight:700;transition:.3s}.b1{background:#fff;color:var(--ink)}.b2{border:1px solid #fff;color:#fff}.cta a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,20,40,.25)}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);background:#2a1a24;color:#f1d9e0;text-align:center;padding:16px 10px;font-size:16px;gap:8px;letter-spacing:.03em}
+.wrap{max-width:1100px;margin:0 auto;padding:72px 22px}
+.t{font-size:clamp(32px,4.6vw,48px);text-align:center;letter-spacing:-.01em;margin-bottom:8px}.lead{text-align:center;color:#6b5560;max-width:580px;margin:0 auto 30px;font-size:19px}
+.sec{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.sec.in{opacity:1;transform:none}
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:28px}.tabs button{padding:9px 22px;border-radius:99px;border:1px solid var(--line);font-size:17px;transition:.25s}.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(90,40,70,.14)}
+.ph{background:linear-gradient(#f6e9ec,#ead7dd);padding:22px 20px 8px;display:grid;place-items:center}.ph svg{width:100%;max-width:140px;transition:transform .35s}.card:hover .ph svg{transform:translateY(-6px) scale(1.04)}
+.cm{padding:14px 16px 16px}.cm small{font-size:13px;letter-spacing:.14em;color:#8a7380;text-transform:uppercase}.cm h4{font-size:21px;margin:4px 0 10px}
+.pr2{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}.pr2 button{background:var(--plum);color:#fff;border-radius:99px;padding:7px 18px;font-size:16px;transition:.2s}.pr2 button:hover{background:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.col{border-radius:20px;padding:34px 28px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;transition:.3s}.col:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(90,40,70,.14)}.col h3{font-size:30px}.col p{font-size:17px;margin:6px 0 14px}.col span{font-weight:700;border-bottom:1px solid;align-self:flex-start}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.ab-art{background:linear-gradient(135deg,#f1d9e0,#d9e8dc);border-radius:26px;min-height:320px;display:flex;align-items:flex-end;justify-content:center;padding:30px}.ab-art svg{width:30%;margin:0 -2%}
+.about h2{font-size:clamp(30px,4vw,44px);margin-bottom:12px}.about p{line-height:1.65;color:#5a4450;font-size:18px;margin-bottom:12px}
+.stats{display:flex;gap:34px;margin-top:20px}.stats b{font-size:36px;display:block}.stats span{font-size:15px;color:#8a7380}
+.rvc{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.rvc div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;font-size:18px;line-height:1.55}.rvc i{display:block;font-style:normal;color:#c98aa4;font-size:20px;margin-bottom:8px}.rvc b{display:block;margin-top:14px;font-size:15px;color:#8a7380;font-weight:400}
+.nl{background:linear-gradient(135deg,#6b3a58,#2a1a24);color:#fff;text-align:center;padding:70px 22px}.nl h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}.nl p{color:#e6cbd8;font-size:18px;margin-bottom:22px}
+.nl input{padding:13px 20px;border-radius:99px;border:0;width:min(340px,80%);font:inherit;font-size:17px}.nl button{padding:13px 28px;border-radius:99px;background:#f1d9e0;color:var(--ink);font-weight:700;font-size:17px;margin-left:8px}
+footer{background:#1d1118;color:#c9b3bf;padding:56px 22px 24px;font-size:16px}.fc{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:30px}
+footer h5{color:#fff;font-size:17px;letter-spacing:.1em;margin-bottom:12px;text-transform:uppercase}footer a{display:block;color:#c9b3bf;text-decoration:none;margin-bottom:8px}footer a:hover{color:#fff}.fb{max-width:1100px;margin:34px auto 0;padding-top:18px;border-top:1px solid #3a2a33;text-align:center;font-size:14px;color:#8a7380}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.cols,.about,.rvc{grid-template-columns:1fr}.fc{grid-template-columns:1fr 1fr}.strip{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){nav#nv{position:absolute;top:100%;left:0;right:0;background:#fff;display:none;flex-direction:column;padding:8px 24px 14px;box-shadow:0 12px 24px rgba(0,0,0,.1)}nav#nv.open{display:flex}nav#nv a,header.s nav#nv a{color:var(--ink);padding:12px 0;margin:0;border-bottom:1px solid var(--line)}.bg{display:block}}
 </style>
 </head>
 <body>
@@ -103,22 +131,28 @@ footer{text-align:center;padding:26px;font-size:11px;color:#8a7380;font-family:v
 <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
 </defs></svg>
 
-<header><div class="logo">DASOM</div><button class="pill" onclick="document.getElementById('ritual').scrollIntoView({behavior:'smooth'})">Basket <b id="cnt">0</b></button></header>
+<header id="hd"><a class="logo" href="#top">DASOM</a>
+<nav id="nv"><a href="#top">Home</a><a href="#shop">Shop</a><a href="#collections">Collections</a><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+<div class="hr"><button class="pill" onclick="document.getElementById('ritual').scrollIntoView({behavior:'smooth'})">Basket <b id="cnt">0</b></button><button class="bg" id="bg" aria-label="Menu">☰</button></div></header>
 
-<section class="scene">
+<section class="scene" id="top">
   <div class="arch a1"><i style="top:45%"></i></div>
   <div class="arch a2"><i style="top:30%"></i><i style="top:62%"></i></div>
   <div class="arch a3"><i style="top:45%"></i></div>
   <h1>A little more glow.</h1>
   <p class="sub">Soft rituals for skin that looks like you.</p>
+  <div class="cta"><a href="#shop" class="b1">Shop the counter</a><a href="#about" class="b2">Our story</a></div>
   <div class="counter"></div>
   <div class="belt" id="belt"><div class="track" id="track"></div></div>
   <div class="now" id="now">● NOW SERVING</div>
   <div class="ctrl"><button id="prev" aria-label="Previous">←</button><button id="pp" aria-label="Pause">❚❚</button><button id="next" aria-label="Next">→</button></div>
 </section>
 
+<div class="strip"><span>✦ Free shipping over €50</span><span>✦ Vegan &amp; cruelty-free</span><span>✦ 30-day easy returns</span><span>✦ Dermatologist tested</span></div>
+<section class="wrap sec" id="shop"><h2 class="t">The Shop</h2><p class="lead">Eight small rituals for glowing skin and soft colour. Tap any product for bundles and reviews.</p>
+<div class="tabs" id="tabs"><button class="on" onclick="setF('All')">All</button><button onclick="setF('Skincare')">Skincare</button><button onclick="setF('Makeup')">Makeup</button></div><div class="grid" id="grid"></div></section>
 <section class="ritual" id="ritual">
-  <div><div class="eyebrow">01 / THE COUNTER</div><h2>Make it your ritual.</h2><p style="font-size:13px;color:#6b5560;margin-top:8px">Tap a product to take a closer look, or drag it into the basket.</p></div>
+  <div><div class="eyebrow">01 / THE COUNTER</div><h2>Make it your ritual.</h2><p style="font-size:16px;color:#6b5560;margin-top:8px">Tap a product to take a closer look, or drag it into the basket.</p></div>
   <div class="basket" id="basket"><div class="eyebrow">02 / YOUR PICKS</div>
     <div class="bk"><div class="in" id="bkIn"></div><div class="box"></div></div>
     <div class="drop">Drop your picks here ↘</div></div>
@@ -126,7 +160,24 @@ footer{text-align:center;padding:26px;font-size:11px;color:#8a7380;font-family:v
     <div class="till"><div class="scr">ORDER TOTAL</div><div class="tot" id="tot">€0.00</div>
       <button id="co" disabled>Checkout ↗</button><div class="lines" id="lines"></div></div></div>
 </section>
-<footer>DASOM · SEOUL SKIN &amp; COLOUR · DEMO STORE — NO REAL ORDERS</footer>
+<section class="wrap sec" id="collections"><h2 class="t">Collections</h2><p class="lead">Curated edits for every kind of morning.</p>
+<div class="cols"><div class="col" style="background:linear-gradient(160deg,#f8dbe4,#efb8cb)" onclick="goShop('Skincare')"><h3>Glow Skin</h3><p>Serum, essence and balm for a dewy base.</p><span>Shop skincare →</span></div>
+<div class="col" style="background:linear-gradient(160deg,#f6d3d7,#d98b9b)" onclick="goShop('Makeup')"><h3>Soft Colour</h3><p>Tints, blush and a berry lip that lasts.</p><span>Shop makeup →</span></div>
+<div class="col" style="background:linear-gradient(160deg,#e3eedf,#b4d2b9)" onclick="openP('ess');sel=3;drawP()"><h3>The Daily Glow Kit</h3><p>Essence, serum and cream, save 15%.</p><span>View the kit →</span></div></div></section>
+<section class="wrap sec" id="about"><div class="about"><div class="ab-art" id="abArt"></div><div><div class="eyebrow">OUR STORY</div><h2>Seoul skin, softly made.</h2>
+<p>DASOM began as a small counter with one idea: skincare and colour should feel like a quiet ritual, not a chore. Every formula is gentle, vegan and designed to sit comfortably in a routine of just a few steps.</p>
+<p>We keep our ranges small on purpose, so each product earns its place on your shelf.</p>
+<div class="stats"><div><b>12k+</b><span>Happy customers</span></div><div><b>100%</b><span>Vegan formulas</span></div><div><b>4.9</b><span>Average rating</span></div></div></div></div></section>
+<section class="wrap sec" id="reviews"><h2 class="t">The Beauty Notes</h2><p class="lead">What our community says about their rituals.</p>
+<div class="rvc"><div><i>★★★★★</i>“It fits neatly into a routine with just a few steps. My skin has never felt calmer.”<b>Mina K., Seoul</b></div>
+<div><i>★★★★★</i>“The Soft Melt Balm removes everything and leaves skin soft, not tight.”<b>Hana P., Busan</b></div>
+<div><i>★★★★★</i>“Beautiful packaging, lovely textures, and the blush is a daily favourite.”<b>Jisoo L., Daegu</b></div></div></section>
+<section class="nl"><h2>A little more glow, in your inbox.</h2><p>New rituals, early access and 10% off your first order.</p><input id="em" type="email" placeholder="Your email address"><button onclick="sub()">Subscribe</button></section>
+<footer id="contact"><div class="fc"><div><h5>DASOM</h5><p style="line-height:1.6">Soft rituals for skin that looks like you. Seoul skin &amp; colour.</p></div>
+<div><h5>Shop</h5><a href="#shop">All products</a><a href="#collections">Collections</a><a href="#ritual">Basket</a></div>
+<div><h5>Company</h5><a href="#about">Our story</a><a href="#reviews">Reviews</a><a href="#top">Back to top</a></div>
+<div><h5>Contact</h5><a href="mailto:hello@dasom.example">hello@dasom.example</a><span>Mon–Fri, 9am–6pm KST</span><br><span>Seoul, South Korea</span></div></div>
+<div class="fb">© 2026 DASOM · Demo store, no real orders are taken.</div></footer>
 
 <div class="ov" id="pmOv"><div class="pm" id="pm"></div></div>
 <div class="ov" id="rcOv"><div class="rc" id="rc"></div></div>
@@ -144,7 +195,7 @@ const P=[
 {id:'ess',n:'Rice Milk Essence',cat:'SKINCARE / 100 mL',p:26,t:'bot',c:'#f1ebe2',d:'A milky essence that layers moisture in a single step.'}];
 const byId=Object.fromEntries(P.map(x=>[x.id,x]));
 const eur=n=>'€'+n.toFixed(2);
-const T=(y,t,fs=7,f='#555')=>`<text x="50" y="${y}" font-size="${fs}" text-anchor="middle" fill="${f}" font-family="Georgia,serif" letter-spacing="1">${t}</text>`;
+const T=(y,t,fs=7,f='#555')=>`<text x="50" y="${y}" font-size="${fs}" text-anchor="middle" fill="${f}" font-family="'Times New Roman',serif" letter-spacing="1">${t}</text>`;
 const CY=(X,Y,W,H,r)=>`<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="${r}" fill="url(#cyl)"/>`;
 const SP=(X,Y,W,H,r,o=.9)=>`<rect x="${X}" y="${Y}" width="${W}" height="${H}" rx="${r}" fill="#fff" opacity="${o}"/>`;
 function art(x,tray=true){const c=x.c;let s='';
@@ -203,7 +254,7 @@ function openP(id){cur=byId[id];sel=0;drawP();pmOv.classList.add('on')}
 function drawP(){const p=cur,b=bundles(p);
  pm.innerHTML=`<button class="x" onclick="pmOv.classList.remove('on')">✕</button>
  <div class="l">${art(p)}</div>
- <div class="r"><div class="eyebrow">${p.cat}</div><h3>${p.n}</h3><p style="font-size:13px;color:#6b5560">${p.d}</p>
+ <div class="r"><div class="eyebrow">${p.cat}</div><h3>${p.n}</h3><p style="font-size:16px;color:#6b5560">${p.d}</p>
  <p style="font-size:12px;margin:10px 0">★★★★★ 4.9 <span style="color:#999">Sample rating</span></p>
  <div style="font-size:12px;font-weight:600;margin-top:12px">Bundle &amp; save</div>
  ${b.map((o,i)=>`<button class="bun ${i==sel?'sel':''}" onclick="sel=${i};drawP()"><span>${o.t}<small>${o.s}</small></span><span>${o.old?'<s>'+eur(o.old)+'</s>':''}${eur(o.price)}</span></button>`).join('')}
@@ -227,6 +278,17 @@ function checkout(){if(!cart.length)return;const t=cart.reduce((a,b)=>a+b.price,
 co.onclick=checkout;rcOv.onclick=e=>{if(e.target==rcOv)rcOv.classList.remove('on')};
 for(let i=0;i<14;i++){const p=document.createElement('i'),w=6+Math.random()*8;p.className='pt';p.style.cssText=`left:${Math.random()*100}%;width:${w}px;height:${w*1.3}px;animation-duration:${9+Math.random()*9}s;animation-delay:${-Math.random()*14}s`;document.querySelector('.scene').appendChild(p)}
 new IntersectionObserver(([e])=>{if(e.isIntersecting)ritual.classList.add('in')},{threshold:.15}).observe(ritual);setTimeout(()=>ritual.classList.add('in'),3500);
+
+let flt='All';
+function shop(){grid.innerHTML=P.filter(p=>flt=='All'||p.cat.startsWith(flt.toUpperCase())).map(p=>`<div class="card" onclick="openP('${p.id}')"><div class="ph">${art(p)}</div><div class="cm"><small>${p.cat.split('/')[0].trim()}</small><h4>${p.n}</h4><div class="pr2"><span>${eur(p.p)}</span><button onclick="event.stopPropagation();add({label:'${p.n}',price:${p.p},ids:['${p.id}']},this.closest('.card').querySelector('svg').getBoundingClientRect())">Add +</button></div></div></div>`).join('')}
+function setF(f){flt=f;[...tabs.children].forEach(b=>b.classList.toggle('on',b.textContent==f));shop()}
+function goShop(f){setF(f);document.getElementById('shop').scrollIntoView({behavior:'smooth'})}
+function sub(){if(/^\S+@\S+\.\S+$/.test(em.value)){toast('Thank you for subscribing!');em.value=''}else toast('Please enter a valid email')}
+shop();abArt.innerHTML=['balm','serum','blush'].map(i=>art(byId[i],false)).join('');
+bg.onclick=()=>nv.classList.toggle('open');nv.onclick=()=>nv.classList.remove('open');
+const onS=()=>hd.classList.toggle('s',scrollY>40);addEventListener('scroll',onS);onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.sec').forEach(e=>io.observe(e));setTimeout(()=>document.querySelectorAll('.sec').forEach(e=>e.classList.add('in')),4000);
 </script>
 </body>
 </html>
